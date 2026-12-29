@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b2239">
+<title>Reboque do Marujo: dados para o site</title>
+<style>
+:root{--mar:#0b2239;--mar2:#14385c;--sinal:#ffc62b;--papel:#fff;--tinta:#0b2239;--suave:#4a6076;--erro:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font:400 18px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+header{background:var(--mar);color:#fff;padding:18px 20px 0}
+.dentro{width:100%;max-width:560px;margin:0 auto}
+.marca{font-weight:800;font-size:20px;letter-spacing:-.01em;margin:0}
+.pista{position:relative;overflow:hidden;height:46px;margin-top:8px}
+.pista::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:repeating-linear-gradient(90deg,var(--sinal) 0 16px,transparent 16px 28px)}
+.pista svg{position:absolute;bottom:9px;left:0;width:58px;height:32px;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.listras{height:20px;background:repeating-linear-gradient(180deg,var(--papel) 0 4px,var(--mar) 4px 8px)}
+main{flex:1;display:flex;padding:24px 20px 20px}
+form{display:flex;flex-direction:column}
+.conta{margin:0 0 6px;color:var(--suave);font-size:16px}
+h1{font-size:28px;line-height:1.18;letter-spacing:-.02em;font-weight:800;margin:0;outline:0;text-wrap:balance}
+.ajuda{margin:10px 0 0;color:var(--suave)}
+.campo{margin-top:22px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:20px;color:inherit;background:#fff;border:2px solid #7d90a3;border-radius:12px;padding:15px 16px}
+textarea{min-height:130px;resize:vertical}
+label.fora{display:block;font-weight:600;margin:16px 0 6px}
+.op{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 16px;margin-bottom:10px;border:2px solid #7d90a3;border-radius:12px;font-size:19px;font-weight:600;cursor:pointer}
+.op input{width:24px;height:24px;margin:0;accent-color:var(--mar);flex:none}
+.op:has(input:checked){background:var(--mar);border-color:var(--mar);color:#fff}
+.op:has(input:checked) input{accent-color:var(--sinal)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.op:focus-within{outline:3px solid #1769d1;outline-offset:2px}
+.erro{color:var(--erro);font-weight:600;margin:12px 0 0;min-height:1.45em}
+.pes{margin-top:auto;padding-top:18px;display:flex;gap:12px}
+button,.zap{font:inherit;font-size:19px;font-weight:700;min-height:58px;border-radius:12px;border:2px solid var(--mar);padding:12px 20px;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.ir{flex:1;background:var(--sinal);border-color:var(--sinal);color:var(--mar)}
+.volta{background:none;color:var(--mar)}
+dl{margin:20px 0 0;border-top:1px solid #cfd8e0}
+.linha{padding:12px 0;border-bottom:1px solid #cfd8e0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+dt{color:var(--suave);font-size:16px}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-line;grid-column:1}
+.linha button{grid-column:2;grid-row:1/3;min-height:44px;font-size:16px;padding:6px 12px;border-width:1px;background:none;color:var(--mar)}
+.fim{display:grid;gap:12px;margin-top:22px}
+.fotos{background:#eaf1f7;border-radius:12px;padding:16px;margin:22px 0 0}
+.fotos b{display:block;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.pista svg{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="dentro">
+  <p class="marca">Reboque do Marujo</p>
+  <div class="pista" id="pista" aria-hidden="true">
+    <svg viewBox="0 0 58 32" fill="none"><path d="M2 21h36v4H2z" fill="#ffc62b"/><path d="M6 20 30 8" stroke="#ffc62b" stroke-width="3" stroke-linecap="round"/><path d="M6 20v-4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M36 25V9h9l9 9v7z" fill="#fff"/><path d="M41 12h3.500l5 5.500H41z" fill="#0b2239"/><circle cx="13" cy="26" r="5" fill="#0b2239" stroke="#fff" stroke-width="2.500"/><circle cx="45" cy="26" r="5" fill="#0b2239" stroke="#fff" stroke-width="2.500"/></svg>
+  </div></div>
+</header>
+<div class="listras" aria-hidden="true"></div>
+<main><form class="dentro" id="f" novalidate></form></main>
+<noscript><p style="padding:20px">Para preencher, abra este link no Chrome ou no Safari.</p></noscript>
+<script>
+'use strict';
+const P=[
+ {s:'Contato',id:'tel',t:'Qual telefone vai aparecer para o cliente?',a:'Com DDD. São perguntas curtas, e dá para parar e continuar depois neste celular.',k:'tel',r:'Telefone'},
+ {s:'Contato',id:'zap',t:'Qual é o WhatsApp?',a:'Se for o mesmo número, toque no botão.',k:'tel',mesmo:'tel',r:'WhatsApp'},
+ {s:'Contato',id:'quem',t:'Quem atende quando o cliente liga?',k:'um',o:['Eu mesmo','Alguém da família','Um funcionário'],x:'Outra pessoa',r:'Quem atende'},
+ {s:'O serviço',id:'nome',t:'Como está escrito o nome no caminhão?',a:'Do jeito que está pintado.',k:'text',r:'Nome no caminhão'},
+ {s:'O serviço',id:'frota',t:'Quantos caminhões e quantos motoristas você tem?',a:'Exemplo: 1 caminhão, só eu dirijo.',k:'text',r:'Caminhões e motoristas'},
+ {s:'O serviço',id:'reboca',t:'O que você reboca?',a:'Pode marcar mais de um.',k:'varios',o:['Carro','Moto','Caminhonete','Van','Caminhão'],x:'Outro',r:'Reboca'},
+ {s:'O serviço',id:'mais',t:'Faz mais alguma coisa?',a:'Pode marcar mais de uma.',k:'varios',o:['Só reboque','Bateria','Troca de pneu','Pane seca'],x:'Outra',r:'Outros serviços'},
+ {s:'O serviço',id:'nao',t:'Tem algum serviço que você não faz?',a:'Exemplo: carro em garagem baixa, viagem para outro estado. Se não tem, deixe em branco.',k:'longo',livre:true,r:'Não faz'},
+ {s:'Onde e quando',id:'sai',t:'De qual bairro você sai?',a:'Só o bairro, sem o endereço.',k:'text',r:'Sai de'},
+ {s:'Onde e quando',id:'atende',t:'Quais bairros e cidades você atende?',a:'Exemplo: Campo Grande, Bangu, Barra.',k:'longo',r:'Atende'},
+ {s:'Onde e quando',id:'foco',t:'Em quais bairros você quer mais clientes?',a:'Os melhores para você.',k:'longo',r:'Quer mais clientes em'},
+ {s:'Onde e quando',id:'hora',t:'Você atende 24 horas?',k:'um',o:['Sim, todo dia','Sim, menos fim de semana ou feriado','Não'],x:'Se não for sempre, qual o horário?',r:'24 horas'},
+ {s:'Onde e quando',id:'tempo',t:'Quanto tempo você leva para chegar no cliente?',a:'Mais ou menos. Exemplo: 30 minutos no bairro, 1 hora mais longe.',k:'text',r:'Tempo para chegar'},
+ {s:'Preço',id:'cobra',t:'Como você cobra?',k:'um',o:['Por quilômetro','Valor fixo por bairro','Combino na hora'],x:'Quer explicar? Pode pôr valores',r:'Como cobra'},
+ {s:'Preço',id:'mostra',t:'Quer mostrar o preço no site?',k:'um',o:['Sim','Só "a partir de"','Não, só pelo WhatsApp'],r:'Preço no site'},
+ {s:'Preço',id:'paga',t:'Como o cliente pode pagar?',a:'Pode marcar mais de um.',k:'varios',o:['Pix','Dinheiro','Cartão de débito','Cartão de crédito'],x:'Outro',r:'Pagamento'},
+ {s:'Preço',id:'nota',t:'Você dá nota fiscal ou recibo?',k:'um',o:['Nota fiscal','Só recibo','Os dois','Nenhum'],r:'Nota ou recibo'},
+ {s:'Preço',id:'seguro',t:'Você tem seguro que cobre o carro do cliente?',k:'um',o:['Sim','Não','Não sei'],r:'Seguro'},
+ {s:'Clientes',id:'vem',t:'De onde vêm seus clientes hoje?',a:'Pode marcar mais de um.',k:'varios',o:['Indicação','Oficinas','Seguradoras','Facebook ou Instagram','Google','Passam e veem o caminhão'],x:'Outro',r:'Clientes vêm de'},
+ {s:'Clientes',id:'qtd',t:'Quantos reboques você faz por semana, e quantos gostaria de fazer?',a:'Mais ou menos. Exemplo: faço 5, queria 15.',k:'text',r:'Por semana, hoje e meta'},
+ {s:'Clientes',id:'porque',t:'Por que o cliente escolhe você?',a:'Exemplo: chego rápido, trato bem, preço justo. Pode tocar no microfone do teclado e falar.',k:'longo',r:'Por que escolhem'},
+ {s:'Clientes',id:'duvida',t:'O que os clientes mais perguntam antes de fechar?',a:'Exemplo: preço, quanto demora, se pode ir junto no caminhão. E o que você responde?',k:'longo',r:'Perguntas dos clientes'},
+ {s:'Clientes',id:'outros',t:'Quais reboques da região você acha bons?',a:'Para eu ver como eles aparecem. Se não sabe, deixe em branco.',k:'longo',livre:true,r:'Concorrentes'},
+ {s:'Clientes',id:'redes',t:'Já tem Instagram, Facebook ou aparece no Google?',a:'Se tiver, escreva o nome ou cole o link. Se não tem, deixe em branco.',k:'longo',livre:true,r:'Redes'},
+ {s:'Clientes',id:'verba',t:'Pensa em pagar anúncio no Google mais para frente?',k:'um',o:['Sim','Talvez','Não'],x:'Se sim, até quanto por mês?',r:'Anúncio'},
+ {s:'Cadastro',id:'cad',priv:true,t:'Seus dados para registrar o site',a:'Servem só para pôr o site e o Google no seu nome. Não aparecem para o cliente.',k:'campos',r:'Dados pessoais',c:[
+  {id:'nomec',t:'Nome completo',ac:'name'},{id:'cpf',t:'CPF',tipo:'cpf',im:'numeric'},{id:'nasc',t:'Data de nascimento',tipo:'data',im:'numeric',ex:'Dia, mês e ano: 25/03/1980'},{id:'email',t:'E-mail, se tiver',tipo:'email',livre:true,ac:'email'}]},
+ {s:'Cadastro',id:'emp',priv:true,t:'Você tem CNPJ ou MEI?',a:'Se não tem, deixe em branco e continue.',k:'campos',r:'Empresa',c:[
+  {id:'cnpj',t:'Número do CNPJ',tipo:'cnpj',livre:true},{id:'razao',t:'Nome da empresa no CNPJ',livre:true}]},
+ {s:'Cadastro',id:'end',priv:true,t:'Qual é o seu endereço?',a:'O Google e o registro do site pedem. Ele fica escondido do cliente.',k:'campos',r:'Endereço',c:[
+  {id:'cep',t:'CEP',tipo:'cep',im:'numeric',ac:'postal-code'},{id:'rua',t:'Rua, número e complemento',ac:'street-address'},{id:'bairro',t:'Bairro'},{id:'cidade',t:'Cidade'}]},
+ {s:'Para terminar',id:'cel',t:'Qual é o seu celular?',a:'Vamos gravar um vídeo curto por ele para o Google.',k:'um',o:['Android (Samsung, Motorola, Xiaomi)','iPhone','Não sei'],r:'Celular'},
+ {s:'Para terminar',id:'falar',t:'Se eu tiver dúvida, qual o melhor dia e horário para falar com você?',a:'Exemplo: de noite, depois das 20h.',k:'text',r:'Melhor horário'},
+ {s:'Para terminar',id:'aut',t:'Posso usar o nome, o telefone e as fotos no site, no Google e nas redes?',k:'um',o:['Sim, pode usar','Quero ver antes de publicar'],r:'Autorização'},
+ {s:'Para terminar',id:'livre',t:'Quer me contar mais alguma coisa?',a:'Uma ideia, um pedido, algo que eu não perguntei. Se não, deixe em branco.',k:'longo',livre:true,r:'Observações'}
+];
+const CH='marujo-dados',f=document.getElementById('f');
+let R={},i=0,revendo=false;
+try{R=JSON.parse(localStorage.getItem(CH))||{}}catch(e){}
+// Dado cadastral não vai para o armazenamento do navegador: só existe com a página aberta.
+const guarda=()=>{try{localStorage.setItem(CH,JSON.stringify(Object.fromEntries(Object.entries(R).filter(([k])=>!P.some(p=>p.id===k&&p.priv)))))}catch(e){}};
+const dig=v=>v.replace(/[^0-9A-Za-z]/g,'').toUpperCase();
+const dv=(n,pesos)=>{const r=pesos.reduce((a,w,j)=>a+w*(n.charCodeAt(j)-48),0)%11;return r<2?0:11-r};
+function cpfOk(v){const n=dig(v);if(!/^\d{11}$/.test(n)||/^(.)\1+$/.test(n))return false;const w=[11,10,9,8,7,6,5,4,3,2];return dv(n,w.slice(1))===+n[9]&&dv(n,w)===+n[10]}
+// Aceita também o CNPJ com letras, em uso desde 2026.
+function cnpjOk(v){const n=dig(v);if(!/^[0-9A-Z]{12}\d{2}$/.test(n)||/^(.)\1+$/.test(n))return false;const w=[6,5,4,3,2,9,8,7,6,5,4,3,2];return dv(n,w.slice(1))===+n[12]&&dv(n,w)===+n[13]}
+function dataOk(v){const m=v.trim().match(/^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})$/);if(!m)return false;const d=new Date(+m[3],m[2]-1,+m[1]);return d.getDate()===+m[1]&&d.getMonth()===m[2]-1&&+m[3]>1900&&d<new Date()}
+const TIPO={cpf:[cpfOk,'Confira o CPF: algum número não bate.'],cnpj:[cnpjOk,'Confira o CNPJ: algum número não bate.'],data:[dataOk,'Escreva a data assim: 25/03/1980.'],cep:[v=>/^\d{8}$/.test(dig(v)),'O CEP tem 8 números.'],email:[v=>/^\S+@\S+\.\S+$/.test(v.trim()),'Confira o e-mail.']};
+function faltaCampo(q,v){v=(v||'').trim();if(!v)return q.livre?'':'Preencha: '+q.t+'.';return q.tipo&&!TIPO[q.tipo][0](v)?TIPO[q.tipo][1]:''}
+// #para=5521999999999 no link abre a conversa direto com quem pediu; sem isso, ele escolhe o contato.
+const para=((location.hash.match(/^#para=(\d{10,15})$/)||[])[1])||'';
+const el=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p)k in e?e[k]=p[k]:e.setAttribute(k,p[k]);e.append(...c);return e};
+const valor=p=>{const v=R[p.id]||{};if(p.c)return p.c.filter(q=>(v[q.id]||'').trim()).map(q=>q.t.replace(', se tiver','')+': '+v[q.id].trim()).join('\n');return [...(v.o||[]),(v.x||'').trim()].filter(Boolean).join(', ')};
+function falta(p){
+  if(p.c){for(const q of p.c){const m=faltaCampo(q,(R[p.id]||{})[q.id]);if(m)return m}return ''}
+  const v=valor(p);
+  if(!v)return p.livre?'':(p.o?'Escolha uma opção para continuar.':'Escreva a resposta para continuar.');
+  if(p.k==='tel'){const n=v.replace(/\D/g,'').length;if(n<10||n>13)return 'Confira o número: precisa do DDD, como 21 99999-9999.'}
+  return '';
+}
+function anda(){const w=document.getElementById('pista').clientWidth-58;document.querySelector('.pista svg').style.transform='translateX('+Math.round(w*i/P.length)+'px)'}
+function mostra(){
+  f.replaceChildren();anda();
+  i<P.length?pergunta(P[i]):revisao();
+  scrollTo(0,0);f.querySelector('h1').focus({preventScroll:true});
+}
+function pergunta(p){
+  const v=R[p.id]||(R[p.id]={});
+  const h=el('h1',{id:'q',tabIndex:-1},p.t),aj=p.a?el('p',{className:'ajuda',id:'aj'},p.a):'',er=el('p',{className:'erro',id:'er',role:'alert'}),c=el('div',{className:'campo'});
+  const desc=(p.a?'aj ':'')+'er';
+  if(p.c){
+    c.setAttribute('role','group');c.setAttribute('aria-labelledby','q');c.style.marginTop='6px';
+    for(const q of p.c){
+      const n=el('input',{type:'text',id:'c-'+q.id,value:v[q.id]||'',maxLength:160,autocomplete:q.ac||'off'});
+      n.setAttribute('aria-describedby','er');if(q.im)n.inputMode=q.im;if(q.tipo==='email')n.inputMode='email';
+      n.oninput=()=>{v[q.id]=n.value;er.textContent=''};
+      c.append(el('label',{className:'fora',htmlFor:n.id},q.t),n);if(q.ex)c.append(el('p',{className:'conta',style:'margin:6px 0 0'},q.ex));
+    }
+  }else if(p.o){
+    c.setAttribute('role',p.k==='um'?'radiogroup':'group');c.setAttribute('aria-labelledby','q');c.setAttribute('aria-describedby',desc);
+    for(const o of p.o){
+      const n=el('input',{type:p.k==='um'?'radio':'checkbox',name:p.id,value:o,checked:(v.o||[]).includes(o)});
+      n.onchange=()=>{v.o=[...c.querySelectorAll('.op input:checked')].map(e=>e.value);er.textContent='';guarda()};
+      c.append(el('label',{className:'op'},n,o));
+    }
+    const x=el('input',{type:'text',id:'x',value:v.x||'',autocomplete:'off',maxLength:200});
+    x.oninput=()=>{v.x=x.value;guarda()};
+    if(p.x)c.append(el('label',{className:'fora',htmlFor:'x'},p.x),x);
+  }else{
+    const n=p.k==='longo'?el('textarea',{maxLength:1000}):el('input',{type:p.k,maxLength:120,autocomplete:p.k==='tel'?'tel':'off'});
+    n.value=v.x||'';n.setAttribute('aria-labelledby','q');n.setAttribute('aria-describedby',desc);
+    n.oninput=()=>{v.x=n.value;er.textContent='';guarda()};
+    c.append(n);
+    if(p.mesmo){const b=el('button',{type:'button',className:'volta',style:'margin-top:12px;width:100%'},'É o mesmo número');b.onclick=()=>{v.x=valor(P.find(q=>q.id===p.mesmo));guarda();segue()};c.append(b)}
+  }
+  const pes=el('div',{className:'pes'});
+  if(i&&!revendo){const b=el('button',{type:'button',className:'volta'},'Voltar');b.onclick=()=>{i--;mostra()};pes.append(b)}
+  pes.append(el('button',{type:'submit',className:'ir'},revendo?'Salvar':'Continuar'));
+  f.append(el('p',{className:'conta'},p.s+' · '+(i+1)+' de '+P.length),h,aj,c,er,pes);
+  const segue=()=>{const m=falta(p);if(m){er.textContent=m;const ruim=p.c&&p.c.find(q=>faltaCampo(q,v[q.id]));(ruim?document.getElementById('c-'+ruim.id):c.querySelector('input,textarea')).focus();return}i=revendo?P.length:i+1;revendo=false;mostra()};
+  f.onsubmit=e=>{e.preventDefault();segue()};
+}
+const resumo=priv=>['*Reboque do Marujo: '+(priv?'dados cadastrais (não encaminhar)':'dados para o site')+'*','',...P.filter(p=>!!p.priv===priv).map(p=>'*'+p.r+':*'+(p.c?'\n':' ')+(valor(p)||'não tem'))].join('\n');
+function revisao(){
+  const dl=el('dl'),st=el('p',{className:'conta',role:'status'}),fim=el('div',{className:'fim'});
+  P.forEach((p,n)=>{const b=el('button',{type:'button','aria-label':'Mudar '+p.r},'Mudar');b.onclick=()=>{i=n;revendo=true;mostra()};dl.append(el('div',{className:'linha'},el('dt',{},p.r),el('dd',{},valor(p)||'não tem'),b))});
+  [[false,'1. Mandar os dados do site'],[true,'2. Mandar os dados cadastrais']].forEach(([priv,t])=>fim.append(el('a',{className:'zap ir',href:'https://wa.me/'+para+'?text='+encodeURIComponent(resumo(priv)),target:'_blank',rel:'noopener noreferrer'},t)));
+  const cp=el('button',{type:'button',className:'volta'},'Copiar tudo'),ap=el('button',{type:'button',className:'volta'},'Já mandei: apagar deste celular');
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(resumo(false)+'\n\n'+resumo(true));st.textContent='Copiado. Agora cole na conversa.'}catch(e){st.textContent='Não consegui copiar. Use os botões do WhatsApp.'}};
+  ap.onclick=()=>{if(!confirm('Apagar todas as respostas deste celular?'))return;try{localStorage.removeItem(CH)}catch(e){}R={};i=0;mostra()};
+  fim.append(cp,ap,st);
+  f.append(el('h1',{tabIndex:-1},'Confira e mande'),el('p',{className:'ajuda'},'São duas mensagens. Em cada uma, o WhatsApp abre com tudo escrito: toque em enviar e volte aqui.'),dl,
+    el('div',{className:'fotos'},el('b',{},'Depois, mande de 5 a 10 fotos na mesma conversa'),'O caminhão de frente e de lado, você trabalhando e um carro em cima do reboque. Sem mostrar placa nem rosto de cliente. Não mande foto de documento nem senha.'),fim);
+  f.onsubmit=e=>e.preventDefault();
+}
+addEventListener('resize',anda);
+mostra();
+</script>
+</body>
+</html>
